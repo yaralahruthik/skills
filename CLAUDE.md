@@ -1,0 +1,65 @@
+# Skills repo conventions
+
+Agent skills, published as a Claude Code plugin and documented at
+https://skills.iamyhr.com. Structure modelled on
+[mattpocock/skills](https://github.com/mattpocock/skills); see `ATTRIBUTION.md`.
+
+## Layout
+
+- `skills/<bucket>/<skill-name>/SKILL.md`: one folder per skill. Buckets so far:
+  - `copywriting/`: inspired by Robert W. Bly's _The Copywriter's Handbook_.
+  - `in-progress/` (create when needed): not shipped in the plugin.
+- `.claude-plugin/plugin.json`: its `skills` array lists exactly the shipped
+  skills. `marketplace.json` is the repo's own marketplace. Run
+  `claude plugin validate . --strict` after touching either.
+- `site/`: the Starlight docs site (see "Site" below).
+- `scripts/link-skills.sh`: symlinks every shipped skill into `~/.claude/skills`
+  and `~/.agents/skills` for local use.
+
+## Adding or changing a skill
+
+Every shipped skill needs all four of these, kept in step:
+
+1. `skills/<bucket>/<name>/SKILL.md`, with `name` and `description` frontmatter.
+2. An entry in `.claude-plugin/plugin.json` `skills`.
+3. A line in `skills/<bucket>/README.md` and the top-level `README.md`, the name
+   linked to its `SKILL.md`, grouped into **User-invoked** / **Model-invoked**.
+4. A docs page at `site/src/content/docs/<bucket>/<name>.mdx` with the sections
+   **What it does**, **When to reach for it**, **Common questions**, **It's
+   working if**, ending with the skill source embedded via `?raw` import.
+
+Invocation: a user-invoked skill sets `disable-model-invocation: true` and has a
+short human-facing description. A model-invoked skill omits it and its
+description carries trigger phrasing ("Use when the user wants...").
+
+A skill that depends on another says `Call the Skill tool with "<name>"`; it does
+not link across skill folders.
+
+## Copywriting skills and the book
+
+- Restate Bly's principles in our own words, shaped as instructions an agent can
+  follow. Do not paste passages from the book or the user's highlights verbatim
+  into a skill. A short quote is fine when the wording itself matters: put it in
+  quotation marks and credit Bly.
+- End every copywriting `SKILL.md` with:
+  `Source: ideas adapted from Robert W. Bly, _The Copywriter's Handbook_ (4th ed.). See ATTRIBUTION.md.`
+- Keep skills small and composable; one job per skill.
+
+Any page that links the book uses the referral link (https://link.amazon/B0ijAXUYR) and carries the
+disclosure "As an Amazon Associate I earn from qualifying purchases." on the same page.
+
+## Prose style
+
+No em-dashes anywhere in this repo's prose. Rewrite the sentence with a comma,
+colon, period or parentheses instead of substituting a character.
+
+## Site
+
+Astro Starlight in `site/`, Bun as package manager, deployed with the `cf` CLI
+(`cloudflare.config.ts`, no Wrangler) as a static-assets Worker on
+`skills.iamyhr.com`. Branding (palette, Manrope) mirrors `iamyhr.com`; tokens
+live in `site/src/styles/brand.css`. `cd site && bun run build` verifies;
+`cd site && bun run deploy` ships.
+
+The site is public and indexed. `site/public/robots.txt` points crawlers at the
+sitemap that `@astrojs/sitemap` builds.

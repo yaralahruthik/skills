@@ -1,0 +1,73 @@
+---
+title: write-headlines
+description: Write headlines, subject lines, titles and hooks that get read.
+sidebar:
+  order: 1
+---
+
+import { Code } from "@astrojs/starlight/components";
+import source from "../../../../../skills/copywriting/write-headlines/SKILL.md?raw";
+
+**Model-invoked.** Your agent reaches for it on its own whenever you ask for a
+headline, or you can call `/write-headlines` directly.
+
+## What it does
+
+Writes 8 to 10 headline candidates, each labelled with one of eight classic
+headline types (direct, indirect, news, how-to, question, command, reason-why,
+testimonial). It checks every candidate against the 4 U's (urgent, unique,
+ultra-specific, useful) and a short checklist, drops the weak ones, and tells
+you which survivor it would run and why.
+
+Before writing, it works out four things: who the customer is, what the
+product's features are, which of those competitors lack, and why the customer
+will buy. It takes what it can from your conversation and files and only asks
+you for the gaps.
+
+## When to reach for it
+
+- Ad headlines and landing-page hero lines.
+- Email subject lines (with matching preview text).
+- Blog and article titles.
+- The opening hook of a social post.
+
+Taglines and slogans are a different job (being remembered, not being read
+on) and are out of scope.
+
+## Common questions
+
+**Where do the ideas come from?** The four functions of a headline, the eight
+headline types, the 4 U's, the four brief questions and most of the checklist
+are adapted from Robert W. Bly's
+[_The Copywriter's Handbook_ (4th edition)](https://link.amazon/B0ijAXUYR).
+The **Email subject lines** section (truncation, preview text, spam-trigger
+words) is our own addition, not Bly's, and the skill says so.
+
+_As an Amazon Associate I earn from qualifying purchases._
+
+**What is a swipe file?** A collection of headlines that worked, kept for
+inspiration. Bly recommends keeping one. Point the skill at yours and it reads
+it for patterns first. After you pick a headline, it offers to save it to
+`swipe/headlines.md` (or a path you choose), so your file grows as you go. It
+never writes without asking.
+
+**Why won't it give me a scores table?** Numbers would make a judgment call
+look objective. You get a top pick with a one-line reason instead, which is
+easier to argue with.
+
+**Will it use "free" and "guaranteed"?** Only when they are true. The skill
+treats attention words as raw material that the facts have to earn.
+
+## It's working if
+
+- Every candidate carries a type label, and the set covers several types.
+- The headlines name concrete numbers, timeframes or outcomes from your brief.
+- Each one makes sense on its own, without the copy underneath.
+- No puns or clever lines that skip the selling point.
+- You get one recommended pick with a reason.
+- For subject lines, the hook sits in the first 40 characters and comes with
+  preview text.
+
+## The skill
+
+<Code code={source} lang="md" title="skills/copywriting/write-headlines/SKILL.md" />

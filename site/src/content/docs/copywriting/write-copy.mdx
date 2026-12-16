@@ -1,0 +1,73 @@
+---
+title: write-copy
+description: Draft sales copy, choosing its length and structure to fit the buyer.
+sidebar:
+  order: 4
+---
+
+import { Code } from "@astrojs/starlight/components";
+import source from "../../../../../skills/copywriting/write-copy/SKILL.md?raw";
+
+**Model-invoked.** Your agent reaches for it on its own when you ask for sales
+copy, or you can call `/write-copy` directly.
+
+## What it does
+
+Drafts sales copy from start to finish, using the other copywriting skills
+along the way:
+
+1. Runs [find-benefits](/copywriting/find-benefits/) to get the buyer profile
+   and the ranked sales points.
+2. Decides how long the copy should be from two things: how much the buyer has
+   at stake, and how much feeling drives the purchase.
+3. Picks a structure (the motivating sequence, AIDA, ACCA or the 4 P's) to fit
+   the reader, and says why.
+4. Gets a headline from [write-headlines](/copywriting/write-headlines/).
+5. Drafts the body: benefits first, every promise backed by proof, one clear
+   call to action.
+6. Runs [edit-copy](/copywriting/edit-copy/) on the draft before handing it
+   over.
+
+## When to reach for it
+
+- Landing pages and product pages.
+- Sales and promotional emails.
+- Sales letters.
+- Ads and product descriptions.
+
+## Common questions
+
+**Where do the ideas come from?** Benefits over features, the four copy
+formulas, reaching the reader's head, heart and situation, and the copy length
+grid are adapted from Robert W. Bly's
+[_The Copywriter's Handbook_ (4th edition)](https://link.amazon/B0ijAXUYR).
+The word counts for short, medium and long copy are our own, and the skill
+says so.
+
+_As an Amazon Associate I earn from qualifying purchases._
+
+**Can I pick the formula?** Yes. Name one and it uses it. Otherwise it picks
+the one that fits your reader, defaulting to the motivating sequence.
+
+**Will it make claims I can't back up?** No. Every claim has to trace to a fact
+you gave it. Where proof is missing, it flags the gap instead of inventing it.
+Bly also describes a "false logic" technique that leads readers to conclusions
+the facts don't support. This skill keeps the honest part (comparing your price
+with a costlier alternative) and requires the copy to say how the two differ.
+
+**Why is my ad only 80 words?** Low-stakes, low-emotion purchases sell on short
+copy. The length decision and the reason for it come back with the draft, and a
+format limit you give it always wins.
+
+## It's working if
+
+- The copy opens on one clear benefit, not a feature or a company boast.
+- You're told the length band, the formula and the lead benefit, with a reason
+  for each.
+- Every promise has proof next to it, or a gap is flagged.
+- It ends on one specific action.
+- It reads plain and tight, because `edit-copy` has already been through it.
+
+## The skill
+
+<Code code={source} lang="md" title="skills/copywriting/write-copy/SKILL.md" />

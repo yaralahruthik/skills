@@ -1,0 +1,50 @@
+/*
+ * iamYHR brand, mapped onto Starlight's tokens. Values mirror
+ * iamyhr-astro/src/global.css: paper, ink, soft, graphite, rule, accent.
+ * Starlight's default (unscoped) theme is dark; light overrides it.
+ */
+:root {
+  --sl-font: "Manrope Variable", system-ui, sans-serif;
+
+  --sl-color-accent-low: #173a27;
+  --sl-color-accent: #6fcf97;
+  --sl-color-accent-high: #c8f0d8;
+  --sl-color-white: #ecedea;
+  --sl-color-gray-1: #c5c8c3;
+  --sl-color-gray-2: #9a9fa6;
+  --sl-color-gray-3: #7a7f86;
+  --sl-color-gray-4: #55585e;
+  --sl-color-gray-5: #2a2c31;
+  --sl-color-gray-6: #1c1d21;
+  --sl-color-black: #131417;
+}
+
+:root[data-theme="light"] {
+  --sl-color-accent-low: #d6ebdf;
+  --sl-color-accent: #1f6b45;
+  --sl-color-accent-high: #123f29;
+  --sl-color-white: #15171a;
+  --sl-color-gray-1: #3b3f45;
+  --sl-color-gray-2: #5b6068;
+  --sl-color-gray-3: #8a8e94;
+  --sl-color-gray-4: #b9bcb6;
+  --sl-color-gray-5: #e6e7e4;
+  --sl-color-gray-6: #f1f1ef;
+  --sl-color-gray-7: #f6f6f4;
+  --sl-color-black: #fbfbfa;
+}
+
+::selection {
+  background: var(--sl-color-accent);
+  color: var(--sl-color-black);
+}
+
+/* Links in running text: ink on the accent's underline, as on iamyhr.com. */
+.sl-markdown-content a:not(:where(.not-content *)) {
+  color: var(--sl-color-white);
+  text-decoration-color: var(--sl-color-accent);
+  text-underline-offset: 4px;
+}
+.sl-markdown-content a:not(:where(.not-content *)):hover {
+  color: var(--sl-color-accent);
+}

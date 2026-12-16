@@ -1,0 +1,80 @@
+---
+title: edit-copy
+description: Edit persuasive copy so it is plain, short and easy to act on.
+sidebar:
+  order: 2
+---
+
+import { Code } from "@astrojs/starlight/components";
+import source from "../../../../../skills/copywriting/edit-copy/SKILL.md?raw";
+
+**Model-invoked.** Your agent reaches for it on its own when you ask it to
+edit, tighten, simplify or review marketing copy, or you can call `/edit-copy`
+directly.
+
+## What it does
+
+Takes a draft and makes it communicate. First it works out who the reader is
+and which technical terms that reader will understand. Then it reorders the
+selling points so the one the reader cares about most comes first, and turns
+"we" sentences into "you" sentences.
+
+Next comes a line edit: short words, sentences, paragraphs and sections, no
+sentence over 34 words, plain words over pompous ones, active voice, concrete
+facts over vague claims, and a friendly, conversational tone. Finally it runs a
+ten-question checklist (interesting, believable, persuasive, asks for action,
+and so on) over the result.
+
+You get the revised copy, a short list of the significant changes, and any
+open questions.
+
+## When to reach for it
+
+- Landing pages, sales pages and product descriptions.
+- Marketing and launch emails.
+- Ads and promotional posts.
+- Any draft that reads stiff, long or full of jargon, including one your agent
+  just wrote.
+
+It is built for persuasive copy. Code comments and technical documentation
+have different goals.
+
+## Common questions
+
+**Where do the ideas come from?** The reader-first approach, the 4 S's, the
+34-word sentence limit, the two jargon rules, the "tricks of the trade" and the
+checklist are adapted from Robert W. Bly's
+[_The Copywriter's Handbook_ (4th edition)](https://link.amazon/B0ijAXUYR).
+Recommending singular "they" for gender-neutral copy is our own addition, and
+the skill says so.
+
+_As an Amazon Associate I earn from qualifying purchases._
+
+**Will it change what my copy claims?** No. It keeps every claim and fact,
+adds none, and lists any selling point it cuts. When the copy needs something
+only you know, like a proof point or a deadline, it asks instead of inventing
+one.
+
+**Why does it break grammar rules?** Because natural beats correct in copy.
+Ending a sentence with a preposition, a fragment, or a sentence that starts
+with "And" can make copy read the way people talk.
+
+**What if my brand has a style guide?** Your house style wins wherever it
+conflicts with the skill's defaults. The 34-word limit and the no-new-claims
+rule still apply.
+
+**Why no readability score?** A score rewards short words, not clear
+thinking. The change list tells you what actually moved.
+
+## It's working if
+
+- The opening line is about the reader's main benefit, not the company.
+- No sentence runs past 34 words, and the lengths vary.
+- Technical terms are ones your readers know, or they are explained.
+- Every claim in the revision was in your draft.
+- Gaps come back as questions, not made-up facts.
+- It reads like a person talking.
+
+## The skill
+
+<Code code={source} lang="md" title="skills/copywriting/edit-copy/SKILL.md" />

@@ -1,0 +1,62 @@
+---
+title: find-benefits
+description: Turn product features into benefits and rank the sales points, lead benefit first.
+sidebar:
+  order: 3
+---
+
+import { Code } from "@astrojs/starlight/components";
+import source from "../../../../../skills/copywriting/find-benefits/SKILL.md?raw";
+
+**Model-invoked.** Your agent reaches for it on its own when you ask what to
+sell on, or you can call `/find-benefits` directly. `write-copy` runs it first.
+
+## What it does
+
+Works out what your product actually does for the people who buy it. It
+profiles the buyer (what they believe, want and feel about the problem), lists
+every feature it can find, translates each one into a benefit in the buyer's
+terms, and tags each benefit with the motivator it appeals to: saving time,
+making money, looking good, avoiding a loss, and so on.
+
+Then it ranks the benefits against the buyer profile, picks one **lead
+benefit** for the headline and opening, and tells you which points it cut and
+why.
+
+## When to reach for it
+
+- Before writing any sales copy, when you're not sure what to lead with.
+- When your copy reads like a spec sheet and you want the gains behind the facts.
+- When you're positioning a new product or a new audience for an old one.
+- To settle an argument about which selling point matters most.
+
+## Common questions
+
+**Where do the ideas come from?** The features-to-benefits table, the
+beliefs, desires and feelings questions (which Bly credits to copywriter Mark
+Ford), the list of buying motives and the step of choosing one lead benefit
+are adapted from Robert W. Bly's
+[_The Copywriter's Handbook_ (4th edition)](https://link.amazon/B0ijAXUYR).
+The motives are regrouped and reworded.
+
+_As an Amazon Associate I earn from qualifying purchases._
+
+**Why does it ask about customers and sales staff?** The best benefits are
+often in nobody's docs. Customers know what they love, sales staff know what
+closes deals, and builders know what took the most work. The skill reads
+everything it can first, then asks you once for what's missing.
+
+**Will it play on fear or guilt?** Only when the risk or obligation is real.
+It won't invent an anxiety the buyer doesn't have.
+
+## It's working if
+
+- The buyer profile is specific to your audience, not "they want to save time".
+- Every feature has a benefit, or is marked as having none worth selling.
+- Every benefit names a motivator.
+- There is exactly one lead benefit, with a reason it leads.
+- You can see what was cut, and why.
+
+## The skill
+
+<Code code={source} lang="md" title="skills/copywriting/find-benefits/SKILL.md" />

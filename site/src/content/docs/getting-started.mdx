@@ -1,0 +1,26 @@
+---
+title: Getting started
+description: Install the skills in Claude Code or any Agent Skills harness.
+---
+
+## Claude Code
+
+```bash
+claude plugin marketplace add yaralahruthik/skills
+claude plugin install iamyhr-skills@iamyhr
+```
+
+## Any Agent Skills harness
+
+Each skill is a folder with a `SKILL.md`. Copy or symlink the folder (for
+example `skills/copywriting/<skill>`) into `~/.claude/skills` or
+`~/.agents/skills`.
+
+## User-invoked and model-invoked
+
+- **User-invoked** skills run only when you type their name, for example
+  `/skill-name`.
+- **Model-invoked** skills can also be picked up by the agent on its own when
+  the task matches their description.
+
+Each skill's page says which kind it is.

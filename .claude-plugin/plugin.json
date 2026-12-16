@@ -1,0 +1,24 @@
+{
+  "name": "iamyhr-skills",
+  "version": "0.1.0",
+  "description": "Hruthik Reddy's agent skills, starting with copywriting skills inspired by Robert W. Bly's The Copywriter's Handbook.",
+  "author": {
+    "name": "Yarala Hruthik Reddy",
+    "url": "https://iamyhr.com"
+  },
+  "homepage": "https://skills.iamyhr.com",
+  "repository": "https://github.com/yaralahruthik/skills",
+  "license": "MIT",
+  "keywords": [
+    "copywriting",
+    "writing",
+    "marketing",
+    "skills"
+  ],
+  "skills": [
+    "./skills/copywriting/write-headlines",
+    "./skills/copywriting/edit-copy",
+    "./skills/copywriting/find-benefits",
+    "./skills/copywriting/write-copy"
+  ]
+}

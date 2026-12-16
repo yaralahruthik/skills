@@ -1,0 +1,37 @@
+---
+// The homepage's closing strip: how the skills chain, where they come from, and the way to the full list.
+---
+
+<section class="strip not-content" aria-label="How the skills connect">
+  <p>
+    <code>write-copy</code> calls the other three itself, so one request runs the whole chain.
+    Every skill is a plain <code>SKILL.md</code>, adapted from Robert W. Bly's
+    <em>The Copywriter's Handbook</em>.
+  </p>
+  <a href="/copywriting/">See all four skills →</a>
+</section>
+
+<style>
+  .strip {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 4rem;
+    margin-bottom: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--sl-color-gray-5);
+    color: var(--sl-color-gray-2);
+    font-size: var(--sl-text-sm);
+  }
+  .strip p { margin: 0; max-width: 38rem; line-height: 1.6; }
+  .strip a {
+    flex: none;
+    color: var(--sl-color-white);
+    text-decoration-color: var(--sl-color-accent);
+    text-underline-offset: 4px;
+  }
+  @media (max-width: 56rem) {
+    .strip { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  }
+</style>

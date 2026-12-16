@@ -1,0 +1,128 @@
+---
+// "Same request. Better copy.": before/after pairs behind vertical tabs, each reading top to bottom from draft to result.
+import { pairs } from "./pairs";
+---
+
+<section class="side not-content" data-tabs aria-labelledby="ps-h">
+  <h2 id="ps-h">Same request. Better copy.</h2>
+
+  <div class="layout">
+    <div class="list" role="tablist" aria-orientation="vertical" aria-label="Example">
+      {pairs.map((p, i) => (
+        <button role="tab" data-tab={p.id} aria-selected={i === 0 ? "true" : "false"}>
+          <span class="t-label">{p.label}</span>
+          <span class="t-ask">"{p.ask}"</span>
+        </button>
+      ))}
+    </div>
+
+    {pairs.map((p, i) => (
+      <div class="panel" role="tabpanel" data-panel={p.id} hidden={i !== 0}>
+        <div class="before">
+          <p class="label">Typical first draft</p>
+          {p.before.length > 1 ? <ul>{p.before.map((t) => <li>{t}</li>)}</ul> : <p class="text">{p.before[0]}</p>}
+        </div>
+        <div class="via" aria-hidden="true"><span class="line"></span><code>{p.skill}</code><span class="line"></span></div>
+        <div class="after">
+          <p class="label">Result</p>
+          {p.after.length > 1 ? <ol>{p.after.map((t) => <li>{t}</li>)}</ol> : <p class="text">{p.after[0]}</p>}
+          <p class="why">{p.why}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<script>
+  import "./interactions";
+</script>
+
+<style>
+  .side { margin-top: 5rem; }
+  h2 {
+    margin: 0;
+    color: var(--sl-color-white);
+    font-size: clamp(1.6rem, 3.5vw, 2.25rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+  .layout { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 2rem; margin-top: 2rem; align-items: start; }
+
+  .list { display: flex; flex-direction: column; gap: 0.25rem; }
+  [role="tab"] {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.85rem 1rem;
+    border: 0;
+    border-left: 2px solid var(--sl-color-gray-5);
+    border-radius: 0 0.5rem 0.5rem 0;
+    background: transparent;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 150ms ease-out, border-color 150ms ease-out, transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  [role="tab"]:active { transform: scale(0.98); }
+  .t-label { color: var(--sl-color-gray-2); font-weight: 600; transition: color 150ms ease-out; }
+  .t-ask { color: var(--sl-color-gray-3); font-size: var(--sl-text-sm); line-height: 1.45; }
+  @media (hover: hover) and (pointer: fine) {
+    [role="tab"]:hover { background: var(--sl-color-gray-6); }
+    [role="tab"]:hover .t-label { color: var(--sl-color-white); }
+  }
+  [role="tab"][aria-selected="true"] { border-left-color: var(--sl-color-accent); background: var(--sl-color-gray-6); }
+  [role="tab"][aria-selected="true"] .t-label { color: var(--sl-color-white); }
+  [role="tab"]:focus-visible { outline: 2px solid var(--sl-color-accent); outline-offset: 2px; }
+
+  .panel {
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.875rem;
+    background: var(--sl-color-black);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 12px 32px -12px rgb(0 0 0 / 0.25);
+    overflow: hidden;
+  }
+  .before { padding: 1.25rem 1.5rem 1rem; background: var(--sl-color-gray-6); color: var(--sl-color-gray-3); }
+  .after { padding: 1rem 1.5rem 1.5rem; color: var(--sl-color-white); }
+  .label { margin: 0 0 0.6rem; font-size: var(--sl-text-xs); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+  .label code { background: none; padding: 0; text-transform: none; letter-spacing: 0; font-weight: 500; }
+  .before .label { color: var(--sl-color-gray-3); }
+  .after .label { color: var(--sl-color-accent); }
+  .text { margin: 0; line-height: 1.5; }
+  .before .text, .before ul { font-size: var(--sl-text-base); }
+  .after .text, .after ol { font-size: var(--sl-text-xl); font-weight: 650; letter-spacing: -0.015em; line-height: 1.3; }
+  ul, ol { margin: 0; padding-left: 1.2rem; }
+  li + li { margin-top: 0.35rem; }
+  .why { margin: 0.9rem 0 0; color: var(--sl-color-gray-2); font-size: var(--sl-text-sm); line-height: 1.55; }
+
+  .via {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0 1.5rem;
+    margin-top: -0.6rem;
+    margin-bottom: -0.2rem;
+    position: relative;
+  }
+  .via .line { flex: 1; height: 1px; background: var(--sl-color-gray-5); }
+  .via code {
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 999px;
+    background: var(--sl-color-black);
+    color: var(--sl-color-accent);
+    font-size: var(--sl-text-xs);
+  }
+
+  .panel:not([hidden]) .after { animation: in 300ms cubic-bezier(0.23, 1, 0.32, 1) 60ms both; }
+  @keyframes in { from { opacity: 0; transform: translateY(6px); } }
+  @media (prefers-reduced-motion: reduce) { .panel:not([hidden]) .after { animation: none; } }
+
+  @media (max-width: 48rem) {
+    .layout { grid-template-columns: 1fr; gap: 1rem; }
+    .list { flex-direction: row; overflow-x: auto; }
+    [role="tab"] { flex: none; border-left: 0; border-bottom: 2px solid var(--sl-color-gray-5); border-radius: 0.5rem 0.5rem 0 0; }
+    [role="tab"][aria-selected="true"] { border-bottom-color: var(--sl-color-accent); }
+    .t-ask { display: none; }
+  }
+</style>

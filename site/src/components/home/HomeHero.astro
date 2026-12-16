@@ -1,0 +1,251 @@
+---
+// The homepage hero: pitch and install on the left, a tabbed transcript of each skill on the right.
+// Starlight renders it in place of its own hero (see ../Hero.astro); title and tagline come from index.mdx.
+const { title = "", tagline = "" } = Astro.locals.starlightRoute.entry.data.hero ?? {};
+const install = "claude plugin marketplace add yaralahruthik/skills\nclaude plugin install iamyhr-skills@iamyhr";
+---
+
+<div class="not-content">
+  <section class="hero">
+    <div class="pitch">
+      <h1 id="_top">{title}</h1>
+      <p>{tagline}</p>
+      <button class="install" type="button" data-copy={install}>
+        <code>claude plugin install iamyhr-skills@iamyhr</code>
+        <span class="install-state"><span class="when-idle">Copy</span><span class="when-copied">Copied</span></span>
+      </button>
+      <p class="small">
+        Needs the marketplace first. <a href="/getting-started/">Full install steps</a>
+      </p>
+    </div>
+
+    <div class="window" data-tabs>
+      <div class="bar" role="tablist" aria-label="Skill examples">
+        <button role="tab" data-tab="benefits" aria-selected="false">find-benefits</button>
+        <button role="tab" data-tab="headlines" aria-selected="true">write-headlines</button>
+        <button role="tab" data-tab="copy" aria-selected="false">write-copy</button>
+        <button role="tab" data-tab="edit" aria-selected="false">edit-copy</button>
+      </div>
+
+      <div class="panel" role="tabpanel" data-panel="benefits" hidden>
+        <p class="ask" style="--i: 0"><span>›</span> /find-benefits for our invoicing tool, the buyer is a freelance designer</p>
+        <p class="meta" style="--i: 1">Buyer: spends Sunday evenings chasing unpaid invoices and resents it.</p>
+        <table style="--i: 2">
+          <thead><tr><th>Feature</th><th>Benefit</th><th>Motivator</th></tr></thead>
+          <tbody>
+            <tr><td>Reminders at 7, 14 and 30 days</td><td>You get paid without awkward chase-up emails.</td><td>Comfort</td></tr>
+            <tr><td>Card and bank transfer on the invoice</td><td>Clients pay in one click, so money lands sooner.</td><td>Gain</td></tr>
+            <tr><td>Exports to your accountant's format</td><td>Tax season takes an afternoon, not a weekend.</td><td>Save time</td></tr>
+          </tbody>
+        </table>
+        <p class="pick" style="--i: 3"><strong>Lead benefit:</strong> you get paid without chasing anyone.</p>
+      </div>
+
+      <div class="panel" role="tabpanel" data-panel="headlines">
+        <p class="ask" style="--i: 0"><span>›</span> /write-headlines hero line for the invoicing tool</p>
+        <ol class="cands">
+          <li style="--i: 1"><span class="type">How-to</span> How to get paid on time without writing a single chase-up email</li>
+          <li style="--i: 2"><span class="type">Question</span> Still spending Sunday evenings chasing unpaid invoices?</li>
+          <li style="--i: 3"><span class="type">Command</span> Stop chasing invoices. Let the reminders do it.</li>
+          <li style="--i: 4"><span class="type">Direct</span> Invoices that remind your clients at 7, 14 and 30 days</li>
+          <li class="cut" style="--i: 5"><span class="type">Indirect</span> Your Sundays, back <em>Cut: blind without the body</em></li>
+        </ol>
+        <p class="pick" style="--i: 6"><strong>Run:</strong> the how-to. It names the pain, promises the method, and stands alone.</p>
+      </div>
+
+      <div class="panel" role="tabpanel" data-panel="copy" hidden>
+        <p class="ask" style="--i: 0"><span>›</span> /write-copy landing page for the invoicing tool</p>
+        <p class="meta" style="--i: 1">Low involvement, some emotion: <strong>medium</strong>, 150 to 600 words. Formula: <strong>AIDA</strong>, the reader already feels the problem.</p>
+        <div class="draft" style="--i: 2">
+          <p class="h">How to get paid on time without writing a single chase-up email</p>
+          <p>You finished the work three weeks ago. The invoice is still open, and you are drafting another polite nudge.</p>
+          <p>Send it once instead. Reminders go out on their own at 7, 14 and 30 days, and your client pays by card or bank transfer from the same page.</p>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" data-panel="edit" hidden>
+        <p class="ask" style="--i: 0"><span>›</span> /edit-copy tighten this paragraph</p>
+        <p class="before" style="--i: 1">We have built a robust solution that facilitates the timely collection of outstanding payments by sending automated reminders at 7, 14 and 30 day intervals in order to optimise your cash flow.</p>
+        <p class="after" style="--i: 2">You get paid on time. Reminders go out on their own at 7, 14 and 30 days.</p>
+        <ul class="changes" style="--i: 3">
+          <li>"We built" became "you get": the reader is the subject.</li>
+          <li>Cut "robust", "facilitates", "in order to".</li>
+          <li>Kept the one specific fact the draft had.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  import "./interactions";
+</script>
+
+<style>
+  .hero { margin-top: 1.5rem; }
+  [data-copy] .when-copied { display: none; }
+  [data-copy][data-copied] .when-idle { display: none; }
+  [data-copy][data-copied] .when-copied { display: inline; }
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 3rem;
+    align-items: center;
+  }
+  .hero > * { min-width: 0; }
+  h1 {
+    margin: 0;
+    color: var(--sl-color-white);
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+  }
+  .pitch > p:first-of-type {
+    margin: 1.25rem 0 0;
+    color: var(--sl-color-gray-2);
+    font-size: var(--sl-text-lg);
+    line-height: 1.55;
+  }
+  .install {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    margin-top: 2rem;
+    padding: 0.4rem 0.4rem 0.4rem 1rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.75rem;
+    background: var(--sl-color-gray-6);
+    color: var(--sl-color-white);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), border-color 150ms ease-out;
+  }
+  .install code {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    background: none;
+    padding: 0;
+    font-size: var(--sl-text-sm);
+  }
+  .install-state {
+    padding: 0.35rem 0.75rem;
+    border-radius: 0.5rem;
+    background: var(--sl-color-accent);
+    color: var(--sl-color-black);
+    font-size: var(--sl-text-xs);
+    font-weight: 600;
+  }
+  .install:active { transform: scale(0.99); }
+  @media (hover: hover) and (pointer: fine) {
+    .install:hover { border-color: var(--sl-color-gray-4); }
+  }
+  .small { margin: 0.75rem 0 0; color: var(--sl-color-gray-3); font-size: var(--sl-text-sm); }
+  .small a { color: var(--sl-color-white); text-decoration-color: var(--sl-color-accent); text-underline-offset: 4px; }
+
+  .window {
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.875rem;
+    background: var(--sl-color-black);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 12px 32px -12px rgb(0 0 0 / 0.25);
+    overflow: hidden;
+  }
+  .bar {
+    display: flex;
+    gap: 0.25rem;
+    padding: 0.5rem;
+    border-bottom: 1px solid var(--sl-color-gray-5);
+    background: var(--sl-color-gray-6);
+    overflow-x: auto;
+  }
+  [role="tab"] {
+    flex: none;
+    padding: 0.4rem 0.7rem;
+    border: 0;
+    border-radius: 0.45rem;
+    background: transparent;
+    color: var(--sl-color-gray-3);
+    font-family: var(--__sl-font-mono);
+    font-size: var(--sl-text-xs);
+    cursor: pointer;
+    transition: color 150ms ease-out, background-color 150ms ease-out, transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  [role="tab"]:active { transform: scale(0.97); }
+  @media (hover: hover) and (pointer: fine) {
+    [role="tab"]:hover { color: var(--sl-color-white); }
+  }
+  [role="tab"][aria-selected="true"] { background: var(--sl-color-black); color: var(--sl-color-accent); box-shadow: 0 0 0 1px var(--sl-color-gray-5); }
+  [role="tab"]:focus-visible { outline: 2px solid var(--sl-color-accent); outline-offset: 1px; }
+
+  .panel {
+    min-height: 22rem;
+    padding: 1.25rem 1.25rem 1.5rem;
+    font-size: var(--sl-text-sm);
+    line-height: 1.6;
+    color: var(--sl-color-gray-1);
+  }
+  .panel > * + * { margin-top: 0.9rem; }
+  .panel p { margin-bottom: 0; }
+  .ask {
+    margin: 0;
+    font-family: var(--__sl-font-mono);
+    color: var(--sl-color-white);
+  }
+  .ask span { color: var(--sl-color-accent); margin-right: 0.35rem; }
+  .meta { color: var(--sl-color-gray-2); }
+  .meta strong, .pick strong { color: var(--sl-color-white); }
+  .pick {
+    padding: 0.6rem 0.8rem;
+    border-radius: 0.5rem;
+    background: var(--sl-color-accent-low);
+    color: var(--sl-color-accent-high);
+  }
+  .pick strong { color: inherit; }
+
+  table { width: 100%; border-collapse: collapse; font-size: var(--sl-text-xs); display: table; }
+  th { text-align: left; color: var(--sl-color-gray-3); font-weight: 500; padding: 0 0.5rem 0.4rem 0; border-bottom: 1px solid var(--sl-color-gray-5); background: none; border-inline: 0; }
+  td { padding: 0.55rem 0.5rem 0.55rem 0; border-bottom: 1px solid var(--sl-color-gray-5); border-inline: 0; vertical-align: top; }
+  td:last-child { color: var(--sl-color-accent); white-space: nowrap; }
+
+  .cands { list-style: none; padding: 0; margin: 0.9rem 0 0; display: grid; gap: 0.5rem; }
+  .cands li { display: flex; gap: 0.75rem; align-items: baseline; color: var(--sl-color-white); margin: 0; }
+  .type {
+    flex: none;
+    width: 4.75rem;
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-xs);
+  }
+  .cut { color: var(--sl-color-gray-3) !important; text-decoration: line-through; text-decoration-color: var(--sl-color-gray-4); }
+  .cut em { margin-left: auto; padding-left: 0.75rem; font-size: var(--sl-text-xs); font-style: normal; text-decoration: none; display: inline-block; white-space: nowrap; }
+
+  .draft { padding-left: 1rem; border-left: 2px solid var(--sl-color-gray-5); }
+  .draft p { margin: 0.5rem 0 0; }
+  .draft .h { margin: 0; color: var(--sl-color-white); font-weight: 650; font-size: var(--sl-text-base); }
+
+  .before { color: var(--sl-color-gray-3); text-decoration: line-through; text-decoration-color: var(--sl-color-gray-4); }
+  .after { color: var(--sl-color-white); font-size: var(--sl-text-base); }
+  .changes { margin: 0.9rem 0 0; padding-left: 1.1rem; color: var(--sl-color-gray-2); }
+  .changes li + li { margin-top: 0.2rem; }
+
+
+  /* Each panel writes itself in, line by line, whenever it is shown. */
+  .panel [style*="--i"] {
+    animation: line 280ms cubic-bezier(0.23, 1, 0.32, 1) both;
+    animation-delay: calc(var(--i) * 55ms);
+  }
+  @keyframes line {
+    from { opacity: 0; transform: translateY(4px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .panel [style*="--i"] { animation: none; }
+  }
+
+  @media (max-width: 56rem) {
+    .hero { grid-template-columns: 1fr; gap: 2.5rem; }
+  }
+</style>
