@@ -7,14 +7,35 @@ description: Install the skills in Claude Code or any Agent Skills harness.
 
 ```bash
 claude plugin marketplace add yaralahruthik/skills
-claude plugin install iamyhr-skills@iamyhr
+claude plugin install yhr@iamyhr
 ```
+
+Skills from the plugin are called through its name, for example
+`/yhr:write-copy`.
+
+### Updating
+
+Claude Code does not update this plugin on its own unless you turn that on.
+To update by hand:
+
+```bash
+claude plugin marketplace update iamyhr
+claude plugin update yhr@iamyhr
+```
+
+The new version loads in your next session, or straight away after
+`/reload-plugins`. To get updates automatically, open `/plugin`, go to
+**Marketplaces**, select `iamyhr` and turn on auto-update.
+
+Each release is listed in the
+[changelog](https://github.com/yaralahruthik/skills/blob/main/CHANGELOG.md).
 
 ## Any Agent Skills harness
 
 Each skill is a folder with a `SKILL.md`. Copy or symlink the folder (for
 example `skills/copywriting/<skill>`) into `~/.claude/skills` or
-`~/.agents/skills`.
+`~/.agents/skills`. Installed this way, a skill is called by its own name,
+for example `/write-copy`. To update, pull the repo again.
 
 ## User-invoked and model-invoked
 

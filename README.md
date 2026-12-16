@@ -14,8 +14,14 @@ _As an Amazon Associate I earn from qualifying purchases._
 
 ```bash
 claude plugin marketplace add yaralahruthik/skills
-claude plugin install iamyhr-skills@iamyhr
+claude plugin install yhr@iamyhr
 ```
+
+Skills are then called as `/yhr:<skill>`, for example `/yhr:write-copy`.
+
+To update, run `claude plugin marketplace update iamyhr`, then
+`claude plugin update yhr@iamyhr`, or turn on auto-update for the `iamyhr`
+marketplace in `/plugin`. See [CHANGELOG.md](./CHANGELOG.md) for what changed.
 
 ### Any Agent Skills harness
 

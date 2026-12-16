@@ -7,11 +7,18 @@
   "description": "Hruthik Reddy's agent skills, as an installable Claude Code plugin.",
   "plugins": [
     {
-      "name": "iamyhr-skills",
+      "name": "yhr",
       "source": "./",
       "description": "Agent skills for copywriting, inspired by Robert W. Bly's The Copywriter's Handbook.",
       "category": "writing",
-      "keywords": ["copywriting", "writing", "marketing"]
+      "keywords": [
+        "copywriting",
+        "writing",
+        "marketing"
+      ]
     }
-  ]
+  ],
+  "renames": {
+    "iamyhr-skills": "yhr"
+  }
 }

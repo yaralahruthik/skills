@@ -35,6 +35,23 @@ description carries trigger phrasing ("Use when the user wants...").
 A skill that depends on another says `Call the Skill tool with "<name>"`; it does
 not link across skill folders.
 
+## Releasing
+
+The plugin is `yhr` (skills run as `/yhr:<skill>`) in the `iamyhr` marketplace.
+Users only receive a change when `version` in `.claude-plugin/plugin.json` goes
+up, so:
+
+- A commit that changes a shipped skill (its `SKILL.md`, or adding, removing or
+  renaming one) bumps `version` in the same commit and adds an entry to
+  `CHANGELOG.md`. Patch for wording fixes, minor for new skills or changed
+  behaviour.
+- Site, README and repo-only changes do not bump it.
+- Set `version` only in `plugin.json`, never in the `marketplace.json` entry.
+- Treat a skill's name as permanent. If one must change, do it in a minor
+  release and say so in the changelog.
+- Renaming the plugin breaks installs unless `marketplace.json` `renames` maps
+  the old name to the new one. That map is append-only.
+
 ## Copywriting skills and the book
 
 - Restate Bly's principles in our own words, shaped as instructions an agent can

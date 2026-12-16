@@ -2,7 +2,7 @@
 // The homepage hero: pitch and install on the left, a tabbed transcript of each skill on the right.
 // Starlight renders it in place of its own hero (see ../Hero.astro); title and tagline come from index.mdx.
 const { title = "", tagline = "" } = Astro.locals.starlightRoute.entry.data.hero ?? {};
-const install = "claude plugin marketplace add yaralahruthik/skills\nclaude plugin install iamyhr-skills@iamyhr";
+const install = "claude plugin marketplace add yaralahruthik/skills\nclaude plugin install yhr@iamyhr";
 ---
 
 <div class="not-content">
@@ -11,7 +11,7 @@ const install = "claude plugin marketplace add yaralahruthik/skills\nclaude plug
       <h1 id="_top">{title}</h1>
       <p>{tagline}</p>
       <button class="install" type="button" data-copy={install}>
-        <code>claude plugin install iamyhr-skills@iamyhr</code>
+        <code>claude plugin install yhr@iamyhr</code>
         <span class="install-state"><span class="when-idle">Copy</span><span class="when-copied">Copied</span></span>
       </button>
       <p class="small">
@@ -28,7 +28,7 @@ const install = "claude plugin marketplace add yaralahruthik/skills\nclaude plug
       </div>
 
       <div class="panel" role="tabpanel" data-panel="benefits" hidden>
-        <p class="ask" style="--i: 0"><span>›</span> /find-benefits for our invoicing tool, the buyer is a freelance designer</p>
+        <p class="ask" style="--i: 0"><span>›</span> /yhr:find-benefits for our invoicing tool, the buyer is a freelance designer</p>
         <p class="meta" style="--i: 1">Buyer: spends Sunday evenings chasing unpaid invoices and resents it.</p>
         <table style="--i: 2">
           <thead><tr><th>Feature</th><th>Benefit</th><th>Motivator</th></tr></thead>
@@ -42,7 +42,7 @@ const install = "claude plugin marketplace add yaralahruthik/skills\nclaude plug
       </div>
 
       <div class="panel" role="tabpanel" data-panel="headlines">
-        <p class="ask" style="--i: 0"><span>›</span> /write-headlines hero line for the invoicing tool</p>
+        <p class="ask" style="--i: 0"><span>›</span> /yhr:write-headlines hero line for the invoicing tool</p>
         <ol class="cands">
           <li style="--i: 1"><span class="type">How-to</span> How to get paid on time without writing a single chase-up email</li>
           <li style="--i: 2"><span class="type">Question</span> Still spending Sunday evenings chasing unpaid invoices?</li>
@@ -54,7 +54,7 @@ const install = "claude plugin marketplace add yaralahruthik/skills\nclaude plug
       </div>
 
       <div class="panel" role="tabpanel" data-panel="copy" hidden>
-        <p class="ask" style="--i: 0"><span>›</span> /write-copy landing page for the invoicing tool</p>
+        <p class="ask" style="--i: 0"><span>›</span> /yhr:write-copy landing page for the invoicing tool</p>
         <p class="meta" style="--i: 1">Low involvement, some emotion: <strong>medium</strong>, 150 to 600 words. Formula: <strong>AIDA</strong>, the reader already feels the problem.</p>
         <div class="draft" style="--i: 2">
           <p class="h">How to get paid on time without writing a single chase-up email</p>
@@ -64,7 +64,7 @@ const install = "claude plugin marketplace add yaralahruthik/skills\nclaude plug
       </div>
 
       <div class="panel" role="tabpanel" data-panel="edit" hidden>
-        <p class="ask" style="--i: 0"><span>›</span> /edit-copy tighten this paragraph</p>
+        <p class="ask" style="--i: 0"><span>›</span> /yhr:edit-copy tighten this paragraph</p>
         <p class="before" style="--i: 1">We have built a robust solution that facilitates the timely collection of outstanding payments by sending automated reminders at 7, 14 and 30 day intervals in order to optimise your cash flow.</p>
         <p class="after" style="--i: 2">You get paid on time. Reminders go out on their own at 7, 14 and 30 days.</p>
         <ul class="changes" style="--i: 3">
