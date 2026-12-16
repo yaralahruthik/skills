@@ -22,9 +22,6 @@ export default defineConfig({
         { icon: "github", label: "GitHub", href: "https://github.com/yaralahruthik/skills" },
         { icon: "external", label: "iamyhr.com", href: "https://iamyhr.com" },
       ],
-      editLink: {
-        baseUrl: "https://github.com/yaralahruthik/skills/edit/main/site/",
-      },
       sidebar: [
         { label: "Start here", items: ["getting-started", "attribution"] },
         { label: "Copywriting", items: [{ autogenerate: { directory: "copywriting" } }] },

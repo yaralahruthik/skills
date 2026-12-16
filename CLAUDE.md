@@ -18,7 +18,7 @@ https://skills.iamyhr.com. Structure modelled on
 
 ## Adding or changing a skill
 
-Every shipped skill needs all four of these, kept in step:
+Every shipped skill needs all five of these, kept in step:
 
 1. `skills/<bucket>/<name>/SKILL.md`, with `name` and `description` frontmatter.
 2. An entry in `.claude-plugin/plugin.json` `skills`.
@@ -27,6 +27,8 @@ Every shipped skill needs all four of these, kept in step:
 4. A docs page at `site/src/content/docs/<bucket>/<name>.mdx` with the sections
    **What it does**, **When to reach for it**, **Common questions**, **It's
    working if**, ending with the skill source embedded via `?raw` import.
+5. An option in the `Skill` dropdown of
+   `.github/ISSUE_TEMPLATE/improve-skill.yml`.
 
 Invocation: a user-invoked skill sets `disable-model-invocation: true` and has a
 short human-facing description. A model-invoked skill omits it and its
@@ -84,3 +86,12 @@ config. `cd site && bun run deploy` still ships by hand.
 
 The site is public and indexed. `site/public/robots.txt` points crawlers at the
 sitemap that `@astrojs/sitemap` builds.
+
+## Contributions
+
+Outside contributions are issues that improve an existing skill, nothing else
+(see `CONTRIBUTING.md`). Blank issues are off, and the GitHub repo settings
+limit pull requests to collaborators (`pull_request_creation_policy:
+collaborators_only`), so only the owner can open one, for example while working
+on a new set of skills. The docs site has no "Edit page" link; do not add
+Starlight's `editLink` back.

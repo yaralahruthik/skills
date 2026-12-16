@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Contribution policy
+    url: https://github.com/yaralahruthik/skills/blob/main/CONTRIBUTING.md
+    about: Only improvements to existing skills are accepted. New skills are not, and pull requests are closed to outside contributors.

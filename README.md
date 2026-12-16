@@ -41,6 +41,11 @@ See [skills/copywriting](./skills/copywriting/README.md).
 - **[find-benefits](./skills/copywriting/find-benefits/SKILL.md)**: turns features into benefits and ranks the sales points, lead benefit first.
 - **[write-copy](./skills/copywriting/write-copy/SKILL.md)**: drafts sales copy, choosing its length and structure to fit the buyer.
 
+## Contributing
+
+Only improvements to existing skills are accepted, as issues. New skills are
+not, and pull requests are closed to outside contributors. See [CONTRIBUTING.md](./CONTRIBUTING.md).
+
 ## License
 
 [MIT](./LICENSE) for the original writing and code in this repo. Ideas from

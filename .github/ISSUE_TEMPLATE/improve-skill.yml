@@ -1,0 +1,40 @@
+name: Improve an existing skill
+description: Report a problem with a shipped skill, or suggest how one could work better.
+title: "[<skill>] "
+labels: ["improvement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This repo accepts improvements to existing skills only. Requests for new skills will be closed, and pull requests are closed to outside contributors. See [CONTRIBUTING.md](https://github.com/yaralahruthik/skills/blob/main/CONTRIBUTING.md).
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Skill
+      description: Which skill is this about?
+      options:
+        - write-headlines
+        - edit-copy
+        - find-benefits
+        - write-copy
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened
+      description: What you asked for, what the skill did, and why that fell short. Paste the prompt and output if you can.
+    validations:
+      required: true
+  - type: textarea
+    id: improvement
+    attributes:
+      label: Suggested improvement
+      description: How the skill should behave instead.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Plugin version
+      description: From `claude plugin list`, if you installed the yhr plugin.
