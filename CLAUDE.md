@@ -58,8 +58,12 @@ colon, period or parentheses instead of substituting a character.
 Astro Starlight in `site/`, Bun as package manager, deployed with the `cf` CLI
 (`cloudflare.config.ts`, no Wrangler) as a static-assets Worker on
 `skills.iamyhr.com`. Branding (palette, Manrope) mirrors `iamyhr.com`; tokens
-live in `site/src/styles/brand.css`. `cd site && bun run build` verifies;
-`cd site && bun run deploy` ships.
+live in `site/src/styles/brand.css`. `cd site && bun run build` verifies.
+
+Pushing to `main` deploys: Cloudflare Workers Builds runs `bun run build`, then
+`bunx cf deploy ./dist`, in `site/`. Keep its deploy command on `cf`: the
+default `npx wrangler deploy` would open a pull request adding a Wrangler
+config. `cd site && bun run deploy` still ships by hand.
 
 The site is public and indexed. `site/public/robots.txt` points crawlers at the
 sitemap that `@astrojs/sitemap` builds.
