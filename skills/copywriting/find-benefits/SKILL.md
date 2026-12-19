@@ -9,7 +9,7 @@ People buy what a product does for them, not what it is. Your job is to dig out 
 - A **benefit** is what the buyer gains because of that feature.
 - A **sales point** is a benefit chosen to appear in the copy. The **lead benefit** is the one the headline and opening carry.
 
-If this work is already in the conversation for the same product and audience, reuse it instead of starting over.
+If this work is already in the conversation for the same product and audience, reuse it instead of starting over. If a fact sheet (from the research-product skill) is in the conversation or the project, take the product and buyer facts from it, and ask only for what it lacks.
 
 ## 1. Profile the buyer
 

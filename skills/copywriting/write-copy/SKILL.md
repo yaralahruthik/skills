@@ -5,13 +5,19 @@ description: Draft sales copy that sells. Use when the user wants sales or marke
 
 Copy exists to sell. Every paragraph you draft moves the reader one step closer to buying, or to the action that leads to a sale.
 
-## 1. Find the sales points
+## 1. Gather the facts
+
+Call the Skill tool with "research-product", unless you already have what it would find: a fact sheet covering this assignment, or the product's features, its buyer, its main competitor, the objective and the placement, all known from the conversation or the user's files.
+
+Done when all five are known or raised as open questions.
+
+## 2. Find the sales points
 
 Call the Skill tool with "find-benefits", unless its output for this product and audience is already in the conversation.
 
 Done when you have a buyer profile, ranked sales points and one lead benefit.
 
-## 2. Decide the length
+## 3. Decide the length
 
 Place the purchase on two axes:
 
@@ -35,7 +41,7 @@ A limit the format imposes (an ad slot, a character cap, a template) outranks th
 
 Done when you have named the band and the word range you will write to.
 
-## 3. Pick the structure
+## 4. Pick the structure
 
 If the user names a formula, use it. Otherwise pick the one that fits the reader:
 
@@ -48,11 +54,11 @@ Map the ranked sales points onto the formula's stages: the lead benefit carries 
 
 Done when you have named the formula, given one line on why, and placed every kept sales point in a stage.
 
-## 4. Write the headline
+## 5. Write the headline
 
 Call the Skill tool with "write-headlines", handing it the lead benefit and buyer profile so it skips its own brief. Use its top pick unless the user chooses another.
 
-## 5. Draft the body
+## 6. Draft the body
 
 Write to the formula and the word range. Throughout:
 
@@ -62,18 +68,19 @@ Write to the formula and the word range. Throughout:
 - **Compare value honestly**: setting the price against a costlier alternative (a consultant, a competitor, doing it by hand) is a strong move, as long as the copy says plainly how the two differ.
 - **Ask for one action**, specific and easy: what to click, call or reply, and why now.
 
-Done when the draft fits the word range, every formula stage is present, and every claim traces to a fact you were given.
+Done when the draft fits the word range, every formula stage is present, and every claim traces to a fact with a known source: the fact sheet, a file, or the user.
 
-## 6. Edit
+## 7. Edit
 
 Call the Skill tool with "edit-copy" on the draft.
 
-## 7. Present
+## 8. Present
 
 Return, in order:
 
 1. **The copy**, headline and body, ready to paste.
 2. **Choices**: the length band, the formula and the lead benefit, one line each on why.
-3. **Changes and open questions** from the edit, plus any proof gaps from step 5.
+3. **Changes and open questions** from the edit, plus any proof gaps from step 6.
+4. **Sources**: each factual claim in the final copy, matched to its source (a URL with the date checked, a file path, or "told by user"). Keep this list beside the copy, never inside it.
 
 Source: ideas adapted from Robert W. Bly, _The Copywriter's Handbook_ (4th ed.). See ATTRIBUTION.md.

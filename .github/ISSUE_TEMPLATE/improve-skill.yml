@@ -13,6 +13,7 @@ body:
       label: Skill
       description: Which skill is this about?
       options:
+        - research-product
         - write-headlines
         - edit-copy
         - find-benefits

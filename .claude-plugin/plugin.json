@@ -1,6 +1,6 @@
 {
   "name": "yhr",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Hruthik Reddy's agent skills, starting with copywriting skills inspired by Robert W. Bly's The Copywriter's Handbook.",
   "author": {
     "name": "Yarala Hruthik Reddy",
@@ -16,6 +16,7 @@
     "skills"
   ],
   "skills": [
+    "./skills/copywriting/research-product",
     "./skills/copywriting/write-headlines",
     "./skills/copywriting/edit-copy",
     "./skills/copywriting/find-benefits",

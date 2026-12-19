@@ -2,14 +2,15 @@
 title: find-benefits
 description: Turn product features into benefits and rank the sales points, lead benefit first.
 sidebar:
-  order: 3
+  order: 4
 ---
 
 import { Code } from "@astrojs/starlight/components";
 import source from "../../../../../skills/copywriting/find-benefits/SKILL.md?raw";
 
 **Model-invoked.** Your agent reaches for it on its own when you ask what to
-sell on, or you can call `/yhr:find-benefits` directly. `write-copy` runs it first.
+sell on, or you can call `/yhr:find-benefits` directly. `write-copy` runs it
+before drafting.
 
 ## What it does
 
@@ -44,7 +45,9 @@ _As an Amazon Associate I earn from qualifying purchases._
 **Why does it ask about customers and sales staff?** The best benefits are
 often in nobody's docs. Customers know what they love, sales staff know what
 closes deals, and builders know what took the most work. The skill reads
-everything it can first, then asks you once for what's missing.
+everything it can first, then asks you once for what's missing. If
+[research-product](/copywriting/research-product/) has already made a fact
+sheet, it works from that.
 
 **Will it play on fear or guilt?** Only when the risk or obligation is real.
 It won't invent an anxiety the buyer doesn't have.

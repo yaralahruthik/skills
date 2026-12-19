@@ -22,3 +22,13 @@ _Avoid_: theme (Bly's word; same meaning)
 **Buyer profile**:
 What the reader believes, desires and feels about the problem the product addresses.
 _Avoid_: persona, demographics
+
+## Preparing
+
+**Fact sheet**:
+The sourced facts about a product, its competitors and its buyers, plus the assignment they were gathered for.
+_Avoid_: brief, research notes
+
+**Assignment**:
+The piece of copy the facts are for: its objective, format and placement.
+_Avoid_: brief, project

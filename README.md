@@ -36,6 +36,7 @@ See [skills/copywriting](./skills/copywriting/README.md).
 
 #### Model-invoked
 
+- **[research-product](./skills/copywriting/research-product/SKILL.md)**: researches a product, its competitors and its buyers into a sourced fact sheet.
 - **[write-headlines](./skills/copywriting/write-headlines/SKILL.md)**: headlines, email subject lines, titles and hooks that get read.
 - **[edit-copy](./skills/copywriting/edit-copy/SKILL.md)**: edits persuasive copy so it is plain, short and easy to act on.
 - **[find-benefits](./skills/copywriting/find-benefits/SKILL.md)**: turns features into benefits and ranks the sales points, lead benefit first.

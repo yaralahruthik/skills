@@ -1,0 +1,65 @@
+---
+title: research-product
+description: Research a product, its competitors and its buyers into a sourced fact sheet.
+sidebar:
+  order: 1
+---
+
+import { Code } from "@astrojs/starlight/components";
+import source from "../../../../../skills/copywriting/research-product/SKILL.md?raw";
+
+**Model-invoked.** Your agent reaches for it on its own when you ask for
+research before writing copy, or you can call `/yhr:research-product` directly.
+`write-copy` runs it first when it doesn't have the facts yet.
+
+## What it does
+
+Does the homework before any copy gets written. It pins down the assignment
+(what the copy must achieve, its format and where it will run), then reads what
+it can reach: your files, the product's site, reviews, competitors and search
+results. Only then does it ask you for what's missing, in one message.
+
+You get back a **fact sheet** covering the product, its competitors and its
+buyers. Every fact carries its source, and anything it couldn't find is listed
+as an open question. It offers once to save the sheet in your project, so the
+next piece of copy can start from it.
+
+## When to reach for it
+
+- Before writing about a product you, or your agent, don't know well.
+- When you're taking on a new client or launching something new.
+- When your copy is vague because nobody has gathered the specifics.
+- When someone will ask "where did that number come from?"
+
+## Common questions
+
+**Where do the ideas come from?** The preparation steps (background material,
+then questions about the product, the audience and the objective) and the habit
+of documenting sources are adapted from Robert W. Bly's
+[_The Copywriter's Handbook_ (4th edition)](https://link.amazon/B0ijAXUYR).
+The questions are regrouped and reworded. Choosing a single primary objective
+is our own rule, and the skill says so.
+
+_As an Amazon Associate I earn from qualifying purchases._
+
+**How is it different from find-benefits?** This skill collects facts.
+[find-benefits](/copywriting/find-benefits/) decides what they mean to the
+buyer and which one to lead with.
+
+**Does it believe what competitors say?** No. What a company says about itself
+is recorded as a claim, unless independent evidence backs it.
+
+**Will it run every time I ask for copy?** No. `write-copy` skips it when the
+features, buyer, main competitor, objective and placement are already known.
+
+## It's working if
+
+- It researches before it asks, and asks only once.
+- Every fact has a source you can check.
+- There is exactly one primary objective.
+- Gaps show up as open questions, not guesses.
+- Headings that don't fit your product are marked "not applicable".
+
+## The skill
+
+<Code code={source} lang="md" title="skills/copywriting/research-product/SKILL.md" />
