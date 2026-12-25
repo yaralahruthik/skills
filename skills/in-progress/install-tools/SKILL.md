@@ -13,4 +13,4 @@ Check what is already there. Install what's missing, telling the user in a few w
 
 Cloudflare's tool, `cf`, comes with the project itself.
 
-Done when each prints its version in a new shell.
+Done when each prints its version in a new shell. If this session still can't find a tool after that, have the user quit Claude, open it again and come back to this folder.

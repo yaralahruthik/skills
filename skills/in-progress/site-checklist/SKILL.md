@@ -11,6 +11,8 @@ A **job** is one skill's run. Its steps are the ones listed beside or under that
 
 ## Start of a job
 
+If `CLAUDE_CODE_REMOTE` is `true`, this is a cloud session. Read [`CLOUD.md`](CLOUD.md) before anything else.
+
 1. **Find the checklist** in the current folder.
    - *Missing, and this is a new site*: copy [`TEMPLATE.md`](TEMPLATE.md) to `site-checklist.md`. In a folder with unrelated files, make a new folder for the site first.
    - *Missing, in a project that already exists*: the user wants this one job. Do it on a branch with a pull request, fit the project's own tools and structure, and skip whatever needs the checklist.
