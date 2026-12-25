@@ -1,0 +1,66 @@
+---
+import { env } from "cloudflare:workers";
+import { site } from "../site";
+import "../styles/global.css";
+
+interface Props {
+  /** Up to about 60 characters, different on every page. */
+  title: string;
+  /** Up to about 155 characters, different on every page. */
+  description: string;
+  /** Path to a 1200 x 630 image in public/. */
+  shareImage?: string;
+  /** What shareImage shows, for people who can't see it. */
+  shareImageAlt?: string;
+  /** schema.org objects. Only facts that also appear on the page. */
+  structuredData?: Record<string, unknown>[];
+  /** True for pages that should never appear in search, such as the 404 page. */
+  hidden?: boolean;
+}
+
+const {
+  title,
+  description,
+  shareImage = site.shareImage,
+  shareImageAlt = site.name,
+  structuredData = [],
+  hidden = false,
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const image = new URL(shareImage, site.url).href;
+const hideFromSearch = hidden || !site.launched || env.IS_PREVIEW === "true";
+// "<" is escaped so that text in the data can't close the script tag.
+const jsonLd = structuredData.map((item) =>
+  JSON.stringify({ "@context": "https://schema.org", ...item }).replaceAll("<", "\\u003c"),
+);
+---
+
+<!doctype html>
+<html lang={site.language}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {hideFromSearch ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={shareImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {jsonLd.map((data) => <script is:inline type="application/ld+json" set:html={data} />)}
+    <slot name="head" />
+  </head>
+  <body class="bg-background font-body text-ink antialiased">
+    <slot />
+  </body>
+</html>

@@ -31,6 +31,20 @@ are a working distillation, not a substitute.
 
 Each copywriting `SKILL.md` ends with a **Source** line naming the book.
 
+## Website design skills: Emil Kowalski's skills
+
+Two ideas in the website skills are adapted from
+[emilkowalski/skills](https://github.com/emilkowalski/skills) by
+[Emil Kowalski](https://emilkowal.ski), copyright (c) 2026 Emil Kowalski and MIT
+licensed: building several distinct versions of a design behind a picker, and
+the approach to interface motion (when to animate, easing, timing and reduced
+motion). They are used in `design-principles`, `design-page` and
+`design-section`.
+
+The principles are restated in our own words, and the picker is our own code.
+This project is not affiliated with, or endorsed by, Emil Kowalski. For deeper
+work on animation and interface polish, use the original skills.
+
 ## Site
 
 [skills.iamyhr.com](https://skills.iamyhr.com) is built with

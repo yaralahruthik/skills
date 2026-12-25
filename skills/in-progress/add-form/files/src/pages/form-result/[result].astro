@@ -1,0 +1,23 @@
+---
+// Where the form lands when the visitor's browser doesn't run its script.
+import { env } from "cloudflare:workers";
+import { formMessages } from "../../form-messages";
+import Base from "../../layouts/Base.astro";
+
+export function getStaticPaths() {
+  return Object.keys(formMessages).map((result) => ({ params: { result } }));
+}
+
+const message = formMessages[Astro.params.result as keyof typeof formMessages];
+---
+
+<Base title={message.title} description={message.title} hidden>
+  <main class="mx-auto grid max-w-xl gap-4 px-6 py-24">
+    <h1 class="font-heading text-4xl text-balance">{message.title}</h1>
+    <p>
+      {message.body}
+      {message.showFallback && <a href={`mailto:${env.PUBLIC_CONTACT}`}>{env.PUBLIC_CONTACT}</a>}
+    </p>
+    <p><a class="underline" href="/">Go to the home page</a></p>
+  </main>
+</Base>

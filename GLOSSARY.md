@@ -1,6 +1,6 @@
 # Glossary
 
-Shared language for the copywriting skills.
+Shared language for the copywriting and website skills.
 
 ## Selling
 
@@ -32,3 +32,21 @@ _Avoid_: brief, research notes
 **Assignment**:
 The piece of copy the facts are for: its objective, format and placement.
 _Avoid_: brief, project
+
+## Building a site
+
+**Site plan**:
+The agreed purpose, pages, main action and brand inputs for a site.
+_Avoid_: brief, spec
+
+**Direction**:
+One distinct version of a page or section, offered for comparison.
+_Avoid_: option, variant, mockup
+
+**Look**:
+The chosen colors, type, spacing and motion that every page follows.
+_Avoid_: theme, design system
+
+**Preview**:
+An unlisted copy of the site for one pull request, at its own link. Anyone with the link can open it.
+_Avoid_: staging, draft site
