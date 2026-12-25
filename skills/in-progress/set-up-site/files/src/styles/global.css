@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+/* The look: every page gets its colors and fonts from here. The values are placeholders until
+   a design is chosen. They sit in a layer so that a direction being compared can override them
+   with a plain `:root` rule on its own page. */
+@layer base {
+  :root {
+    --background: #ffffff;
+    --ink: #18181b;
+    --muted: #52525b;
+    --line: #d4d4d8;
+    --accent: #18181b;
+    --on-accent: #ffffff;
+    --heading-font: system-ui, sans-serif;
+    --body-font: system-ui, sans-serif;
+  }
+}
+
+/* Turns each value into Tailwind classes: bg-background, text-muted, font-heading. */
+@theme inline {
+  --color-background: var(--background);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --font-heading: var(--heading-font);
+  --font-body: var(--body-font);
+}

@@ -1,0 +1,21 @@
+---
+// Visitor numbers in PostHog. Base.astro shows this on the launched site only.
+---
+
+<script>
+  import posthog from "posthog-js";
+
+  // The project token is public by design: every visitor's browser sends it.
+  posthog.init("PROJECT_TOKEN", {
+    api_host: "https://REGION.i.posthog.com",
+    defaults: "2026-08-30",
+    // No cookies and nothing stored in the browser, so no cookie banner for this.
+    cookieless_mode: "always",
+    person_profiles: "never",
+    disable_session_recording: true,
+    disable_surveys: true,
+  });
+
+  // The contact form announces a sent message.
+  document.addEventListener("contact-form-sent", () => posthog.capture("contact_form_sent"));
+</script>

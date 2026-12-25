@@ -1,0 +1,11 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../site";
+---
+
+<Base title={site.name} description={`${site.name} is getting a new website.`}>
+  <main class="mx-auto grid max-w-xl gap-4 px-6 py-24">
+    <h1 class="font-heading text-4xl text-balance">{site.name}</h1>
+    <p>Our new website is on its way.</p>
+  </main>
+</Base>

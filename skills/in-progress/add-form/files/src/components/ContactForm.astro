@@ -1,0 +1,75 @@
+---
+import { env } from "cloudflare:workers";
+import { formMessages } from "../form-messages";
+
+const label = "grid gap-1.5 font-medium";
+const field = "w-full rounded-md border border-line bg-background px-3 py-2 font-normal text-ink";
+---
+
+<form class="contact-form grid gap-5" action="/api/contact" method="post" data-contact={env.PUBLIC_CONTACT} data-messages={JSON.stringify(formMessages)}>
+  <label class={label}>
+    Name
+    <input class={field} name="name" autocomplete="name" maxlength="100" required />
+  </label>
+  <label class={label}>
+    Email
+    <input class={field} name="email" type="email" autocomplete="email" maxlength="200" required />
+  </label>
+  <label class={label}>
+    Message
+    <textarea class={field} name="message" rows="5" maxlength="5000" required></textarea>
+  </label>
+  {/* The honeypot. Hidden from people and screen readers, tempting to bots. */}
+  <div class="absolute -left-[9999px]" aria-hidden="true">
+    <label>
+      Leave this empty
+      <input name="company_website" tabindex="-1" autocomplete="off" />
+    </label>
+  </div>
+  <div class="cf-turnstile" data-sitekey={env.TURNSTILE_SITE_KEY}></div>
+  <button class="justify-self-start rounded-md bg-accent px-5 py-3 font-medium text-on-accent disabled:opacity-60" type="submit">Send message</button>
+  <p class="status" role="status"></p>
+</form>
+
+<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+<script>
+  type Message = { title: string; body: string; showFallback: boolean };
+  type Turnstile = { reset: (container: Element) => void };
+
+  for (const form of document.querySelectorAll<HTMLFormElement>(".contact-form")) {
+    const button = form.querySelector("button")!;
+    const status = form.querySelector(".status")!;
+    const messages: Record<string, Message> = JSON.parse(form.dataset.messages!);
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      button.disabled = true;
+      status.textContent = "Sending...";
+
+      let result = "failed";
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: new FormData(form),
+        });
+        result = ((await response.json()) as { result: string }).result;
+      } catch {
+        // Offline, or the server is down. "failed" tells the visitor what to do.
+      }
+
+      const message = messages[result] ?? messages.failed;
+      status.textContent = `${message.title}. ${message.body}${message.showFallback ? form.dataset.contact : ""}`;
+      if (result === "sent") {
+        form.reset();
+        // Lets analytics count messages, if the site has any.
+        document.dispatchEvent(new CustomEvent("contact-form-sent"));
+      }
+      // Each Turnstile check works once, so a second try needs a new one.
+      const widget = form.querySelector(".cf-turnstile")!;
+      (window as unknown as { turnstile?: Turnstile }).turnstile?.reset(widget);
+      button.disabled = false;
+    });
+  }
+</script>
