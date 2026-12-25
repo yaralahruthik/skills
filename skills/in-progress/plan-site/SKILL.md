@@ -25,7 +25,7 @@ Settle every one of these:
 - **Proof**: testimonials, results, client names and photos the user is allowed to publish.
 - **Brand**: the logo, colors, fonts and photos they have, and the files themselves.
 - **Taste**: two or three sites they like and what they like about each, plus anything they can't stand.
-- **Domain**: the one they own and where they bought it, or the name they want. If they need to buy one, it can wait for `buy-domain`.
+- **Domain**: the one they own and where they bought it, or the name they want. If they need to buy one, it can wait for `connect-domain`.
 - **Email on the domain**: whether anyone uses an address at that domain today. A yes makes the domain move more delicate.
 - **Form**: whether they want one, the inbox that messages should reach, and an address they're happy to show in public.
 - **Old site**: what to keep, and which pages bring in visitors.

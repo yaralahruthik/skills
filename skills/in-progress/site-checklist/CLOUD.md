@@ -14,4 +14,4 @@ Then give the steps:
 4. If the skills aren't there, add the plugin in the app too, because plugins may need installing separately on each side.
 5. Run `/build-site`. If the project is on GitHub, ask Claude to clone it into the folder first.
 
-**Carry on in the cloud** when the user can't install the app, or when the change is small and `set-up-previews` is done. Show them work through the pull request's preview link, use the built-in GitHub tools where `gh pr` is refused, and push after every step. If Cloudflare can't be reached, the user sets **Network access** to **Full** in the environment's settings. Say that the set-up, domain and launch jobs are untested in the cloud.
+**Carry on in the cloud** when the user can't install the app, or when the change is small and previews already work. Show them work through the pull request's preview link, use the built-in GitHub tools where `gh pr` is refused, and push after every step. If Cloudflare can't be reached, the user sets **Network access** to **Full** in the environment's settings. Say that the set-up, domain and launch jobs are untested in the cloud.

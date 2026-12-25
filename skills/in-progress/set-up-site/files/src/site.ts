@@ -7,6 +7,6 @@ export const site = {
   // False hides the whole site from search engines. launch-site sets it to true at launch.
   launched: false,
   // Shown when a page is shared and has no image of its own. 1200 x 630 pixels.
-  // add-brand-images makes it.
+  // launch-site makes it.
   shareImage: "/share/default.png",
 };

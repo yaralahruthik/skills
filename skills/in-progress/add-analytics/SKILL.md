@@ -28,7 +28,7 @@ Offer PostHog first. If they'd rather not have another account, or aren't sure t
    {site.launched && env.IS_PREVIEW !== "true" && <PostHog />}
    ```
 
-   In a site that `create-site` didn't make, use that project's own way to tell the live site from a preview.
+   In a site that `set-up-site` didn't make, use that project's own way to tell the live site from a preview.
 5. **Count the main action.** The contact form already reports `contact_form_sent`. If the main action is something else, such as a booking link, capture one named event for it. Send no names, emails or message text.
 6. **After the merge**, visit the live site and send the form once, then have the user open **Web analytics** in PostHog and set the main action as the conversion goal at the top.
 

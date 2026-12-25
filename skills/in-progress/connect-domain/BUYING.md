@@ -1,9 +1,4 @@
----
-name: buy-domain
-description: Help the user choose and buy a domain name without paying for extras they don't need. Use when the user wants a domain or asks what to pick at a domain seller's checkout.
----
-
-Call the Skill tool with "site-checklist" first. If the user already owns a domain, tick the step and go to `move-domain`.
+# Buying a domain
 
 ## 1. Before they open any shop
 
@@ -15,7 +10,7 @@ Go through what to decline, because this site already has it for free or doesn't
 
 - hosting, a website builder or WordPress
 - an SSL certificate or "site security"
-- email or Microsoft 365 (`add-email-address` can add a free `hello@` address)
+- email or Microsoft 365 (`add-form` can add a free `hello@` address)
 - "premium" DNS, backups, SEO tools or a logo maker
 - extra endings (`.net`, `.co`), unless they want them for their own reasons
 - several years up front
@@ -29,7 +24,7 @@ Check two things with the seller:
 - **The renewal price**, which is often much higher than the first year's offer.
 - **Privacy for their name and address** in the public record. Many sellers include it for free. Prefer one that does.
 
-Recommend Cloudflare Registrar when it sells that ending: it charges cost price, sells no extras, and the domain starts on Cloudflare, so `move-domain` isn't needed. Record `move-domain` as skipped in that case.
+Recommend Cloudflare Registrar when it sells that ending: it charges cost price, sells no extras, and the domain starts on Cloudflare, so there is nothing to move. Record the moving steps as skipped in that case.
 
 ## 3. The user buys it
 

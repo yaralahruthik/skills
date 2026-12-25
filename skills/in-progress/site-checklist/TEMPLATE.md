@@ -43,28 +43,16 @@ What's done, what's next, and who is doing it. Every skill reads this first and 
 <!-- plan-site adds one line per page:
 - [ ] 2.3 <Page> copy written and approved (you) -->
 
-## 3. Set up (solo, in this order, needs 1)
+## 3. Set up (solo, needs 1)
 
-`install-tools`
+`set-up-site`, branch `set-up-site` from 3.8
 
 - [ ] 3.1 Bun, Git and `gh` installed
-
-`create-site`
-
 - [ ] 3.2 Astro site with TypeScript and Tailwind created, and it builds
 - [ ] 3.3 Search foundation in: titles, descriptions, canonical addresses, sitemap, `robots.txt`, structured data, hidden from search engines until launch
-
-`connect-github`
-
 - [ ] 3.4 Signed in to GitHub (you), private repo created, everything pushed
-
-`connect-cloudflare`
-
 - [ ] 3.5 Signed in to Cloudflare (you)
 - [ ] 3.6 Placeholder site live on `workers.dev`
-
-`set-up-previews`, branch `set-up-previews`
-
 - [ ] 3.7 Cloudflare connected to the GitHub repo (you)
 - [ ] 3.8 A pull request gets its own preview link, and merging it publishes the site
 
@@ -88,67 +76,50 @@ What's done, what's next, and who is doing it. Every skill reads this first and 
 <!-- design-section adds one line per section:
 - [ ] 4.7 <Page>, <section> redesigned, approved and merged (you) -->
 
-## 5. Domain (solo, in this order, needs 3)
+## 5. Domain (solo, needs 3)
 
-`buy-domain`
+`connect-domain`, branch `connect-domain`
 
 - [ ] 5.1 Domain owned (you)
-
-`move-domain`
-
 - [ ] 5.2 Every current DNS record saved in `records/dns-before.md`, email records marked, undo steps written
 - [ ] 5.3 Records copied to Cloudflare and compared with the originals
 - [ ] 5.4 Nameservers changed at the registrar (you)
 - [ ] 5.5 Domain active, old site and existing email still working
-
-`add-preview-domain`, branch `add-preview-domain`
-
 - [ ] 5.6 Previews working at `<branch>.preview.<domain>`, hidden from search
 
-## 6. Form (optional, needs 5)
+## 6. Form (solo, optional, needs 4.5 and 5)
 
-`set-up-email`
+`add-form`, branch `add-form`
 
 - [ ] 6.1 Inbox for messages verified (you)
 - [ ] 6.2 Email Sending on for the domain
-
-`add-form` (needs 4.5 and 6.2), branch `add-form`
-
 - [ ] 6.3 Form in place with Turnstile and a honeypot, working on the preview link
 - [ ] 6.4 Form approved and merged (you)
 - [ ] 6.5 Real message sent from the published site arrived in the inbox (you)
+- [ ] 6.6 Free `hello@` address forwards to the owner's inbox (optional, only if the domain has no email)
 
-`add-email-address` (optional, only if the domain has no email)
+## 7. Launch (solo, needs 4, 5 and 6)
 
-- [ ] 6.6 Free `hello@` address forwards to the owner's inbox
+`launch-site`, branch `launch-prep`, then branch `launch-site` from 7.7
 
-## 7. Get ready and launch (needs 4 and 5)
+- [ ] 7.1 Favicon and share images made
+- [ ] 7.2 Privacy page written
+- [ ] 7.3 Old addresses lead to the new pages, or "no old site"
+- [ ] 7.4 Titles, descriptions and structured data right on every page, AI crawlers allowed
+- [ ] 7.5 Accessibility, speed, links and phone layout pass
+- [ ] 7.6 All of the above approved and merged (you)
+- [ ] 7.7 Launch approved (you)
+- [ ] 7.8 Domain switched to the new site, search engines let in
+- [ ] 7.9 Live site and live form working
+- [ ] 7.10 Added to Google Search Console and Bing, sitemap sent (you)
 
-These three are parallel, each on a branch named after its skill.
+`add-analytics` (optional, after 7.9), branch `add-analytics`
 
-- [ ] 7.1 `add-brand-images`: favicon and share images, merged (you)
-- [ ] 7.2 `add-privacy-page`: privacy page, merged (you)
-- [ ] 7.3 `add-redirects`: old addresses lead to the new pages, merged (you), or "no old site"
+- [ ] 7.11 PostHog or Cloudflare Web Analytics receiving visits
 
-These two come after 7.1 to 7.3 and section 6, and are parallel with each other, each on a branch named after its skill.
+## 8. Maintain (solo, needs 7.9, repeats)
 
-- [ ] 7.4 `check-search`: titles, descriptions and structured data right on every page, AI crawlers allowed
-- [ ] 7.5 `check-quality`: accessibility, speed, links and phone layout pass
-
-`launch-site` (solo, needs 7.1 to 7.5), branch `launch-site`
-
-- [ ] 7.6 Launch approved (you)
-- [ ] 7.7 Domain switched to the new site, search engines let in
-- [ ] 7.8 Live site and live form working
-
-After launch (parallel):
-
-- [ ] 7.9 `add-analytics`: PostHog or Cloudflare Web Analytics receiving visits
-- [ ] 7.10 `submit-to-search`: added to Google Search Console and Bing, sitemap sent (you)
-
-## 8. Maintain (needs 7.8, repeats)
-
-`maintain-site`, which runs `check-live-site` and then `update-packages`, branch `update-packages/<date>`
+`maintain-site`, branch `maintain-site/<date>`
 
 - Last run: never
 - Next due: one month after launch
